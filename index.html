@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>To-Do List</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <main class="page">
+    <div class="container">
+      <h1 class="title">To-Do List</h1>
+
+      <div class="card input-card">
+        <div class="row inputs">
+          <input id="taskInput" placeholder="Add a todo..." />
+          <div class="datetime-group">
+            <label class="sr">Start</label>
+            <input id="startDate" type="date" />
+            <input id="startTime" type="time" />
+          </div>
+          <div class="datetime-group">
+            <label class="sr">Deadline</label>
+            <input id="deadlineDate" type="date" />
+            <input id="deadlineTime" type="time" />
+          </div>
+          <button id="addBtn" class="circle-btn">+</button>
+        </div>
+
+        <div class="row actions">
+          <div class="left">
+            <!-- kept intentionally empty to satisfy layout constraints -->
+          </div>
+          <div class="right">
+            <div class="filter-wrapper">
+              <button id="filterToggleBtn" class="btn small">Filter ▾</button>
+              <div id="filterDropdown" class="filter-dropdown" aria-hidden="true">
+                <button class="filter-option" data-val="all">Show All</button>
+                <button class="filter-option" data-val="active">Active</button>
+                <button class="filter-option" data-val="on_going">Ongoing</button>
+                <button class="filter-option" data-val="completed">Completed</button>
+                <button class="filter-option" data-val="today">Today</button>
+                <button class="filter-option" data-val="overdue">Overdue</button>
+              </div>
+            </div>
+
+            <button id="deleteAllBtn" class="btn danger">DELETE ALL</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card list-card">
+        <table id="todoTable">
+          <thead>
+            <tr>
+              <th>Task</th>
+              <th class="col-start">Start (Date & Time)</th>
+              <th class="col-deadline">Deadline (Date & Time)</th>
+              <th>Status</th>
+              <th class="col-actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="todoBody">
+            <tr class="empty"><td colspan="5">No task found</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+
+  <div class="footer-mark">Created by Cindi Siregar</div>
+
+  <!-- popups will be controlled by JS) -->
+  <div id="modalRoot"></div>
+
+  <script src="js/script.js"></script>
+</body>
+</html>
